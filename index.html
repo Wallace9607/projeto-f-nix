@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJETO FÊNIX — 90 Dias de Evolução Extrema</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <h1 class="brand-logo-loader">FÊNIX</h1>
+            <div class="spinner"></div>
+            <p class="loader-sub">ESTRUTURANDO SEU BANCO DE DADOS LOCAL</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-symbol">⚡</span>
+                    <span class="logo-text">FÊNIX</span>
+                </div>
+                <span class="badge-90">90 DIAS</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-target="dashboard">
+                    <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                </a>
+                <a href="#treinos" class="nav-item" data-target="treinos">
+                    <i data-lucide="dumbbell"></i> <span>Treinos & Cardio</span>
+                </a>
+                <a href="#alimentacao" class="nav-item" data-target="alimentacao">
+                    <i data-lucide="apple"></i> <span>Alimentação</span>
+                </a>
+                <a href="#agua" class="nav-item" data-target="agua">
+                    <i data-lucide="droplet"></i> <span>Água</span>
+                </a>
+                <a href="#sono" class="nav-item" data-target="sono">
+                    <i data-lucide="moon"></i> <span>Sono</span>
+                </a>
+                <a href="#evolucao" class="nav-item" data-target="evolucao">
+                    <i data-lucide="trending-up"></i> <span>Evolução</span>
+                </a>
+                <a href="#habitos" class="nav-item" data-target="habitos">
+                    <i data-lucide="check-square"></i> <span>Hábitos</span>
+                </a>
+                <a href="#conquistas" class="nav-item" data-target="conquistas">
+                    <i data-lucide="trophy"></i> <span>Conquistas</span>
+                </a>
+                <a href="#configuracoes" class="nav-item" data-target="configuracoes">
+                    <i data-lucide="settings"></i> <span>Configurações</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="welcome-area">
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir menu">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <span class="greeting" id="user-greeting">Olá, Guerreiro!</span>
+                    <div class="date-navigator">
+                        <button class="btn btn-secondary btn-sm" onclick="changeActiveDate(-1)" title="Dia Anterior"><i data-lucide="chevron-left"></i></button>
+                        <span class="current-date" id="header-date">--/--/----</span>
+                        <button class="btn btn-secondary btn-sm" onclick="changeActiveDate(1)" title="Próximo Dia"><i data-lucide="chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-pill" title="Dias seguidos de treino e dieta concluídos!">
+                        <i data-lucide="flame" class="text-orange"></i>
+                        <span id="streak-count">0 dias</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="view-container">
+                
+                <section id="view-dashboard" class="app-view active-view">
+                    <div class="dashboard-grid">
+                        
+                        <div class="card card-premium highlight-card span-cols-2">
+                            <div class="card-header-flex">
+                                <h3>Seu Progresso no Desafio</h3>
+                                <span class="badge-day" id="challenge-day-label">Dia -- / 90</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar-wrapper">
+                                    <div class="progress-bar" id="challenge-progress-bar"></div>
+                                </div>
+                                <div class="progress-labels">
+                                    <span id="challenge-days-remaining">-- dias restantes</span>
+                                    <span id="challenge-percent-label">0% concluído</span>
+                                </div>
+                            </div>
+                            <div class="metrics-row">
+                                <div class="metric-box">
+                                    <span class="m-label">Peso Inicial</span>
+                                    <span class="m-value" id="dash-weight-start">-- kg</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="m-label">Peso Atual</span>
+                                    <span class="m-value text-green" id="dash-weight-current">-- kg</span>
+                                </div>
+                                <div class="metric-box">
+                                    <span class="m-label">Meta Final</span>
+                                    <span class="m-value" id="dash-weight-target">-- kg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-premium">
+                            <div class="card-header-flex">
+                                <h3>Água Hoje</h3>
+                                <i data-lucide="droplet" class="text-blue"></i>
+                            </div>
+                            <div class="radial-container-mini">
+                                <span class="radial-value" id="dash-water-text">0 / 3000 ml</span>
+                            </div>
+                            <div class="quick-add-grid">
+                                <button class="btn btn-secondary btn-sm" onclick="quickAddWater(250)">+250ml</button>
+                                <button class="btn btn-secondary btn-sm" onclick="quickAddWater(500)">+500ml</button>
+                            </div>
+                        </div>
+
+                        <div class="card card-premium">
+                            <div class="card-header-flex">
+                                <h3>Cardio do Dia</h3>
+                                <i data-lucide="footprints" class="text-green"></i>
+                            </div>
+                            <div id="dash-cardio-summary" class="cardio-summary">
+                                <p class="text-secondary text-center" style="margin-top: 1rem;">Nenhum cardio registrado hoje.</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-premium">
+                            <div class="card-header-flex">
+                                <h3>Hábitos do Dia</h3>
+                                <i data-lucide="shield-check" class="text-orange"></i>
+                            </div>
+                            <div class="mini-habits-list" id="dash-habits-container">
+                                </div>
+                        </div>
+
+                        <div class="card card-premium">
+                            <div class="card-header-flex">
+                                <h3>Sono desta Noite</h3>
+                                <i data-lucide="moon" class="text-blue"></i>
+                            </div>
+                            <div id="dash-sleep-summary" class="sleep-summary">
+                                <p class="text-secondary text-center" style="margin-top: 1rem;">Horas de sono não registradas.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="view-treinos" class="app-view">
+                    <div class="section-title">
+                        <h2>Treinos & Cardio do Dia</h2>
+                        <p>Gerencie sua musculação e registre detalhadamente suas atividades aeróbicas.</p>
+                    </div>
+                    
+                    <div class="workout-layout">
+                        <div class="card card-premium">
+                            <div class="card-header-flex">
+                                <div class="workout-selector" id="workout-tabs"></div>
+                                <span class="badge-day" id="workout-progress-badge">0/0 concluídos</span>
+                            </div>
+                            <div class="exercise-list mt-1" id="workout-exercises-container"></div>
+                            <div id="workout-status-container" style="margin-top: 1.5rem;"></div>
+                        </div>
+
+                        <div class="card card-premium">
+                            <h3>Registrar Atividade Aeróbica (Cardio)</h3>
+                            <form id="cardio-form" class="premium-form">
+                                <div class="form-group">
+                                    <label for="cardio-type">Tipo de Atividade</label>
+                                    <select id="cardio-type" class="premium-select">
+                                        <option value="Corrida">Corrida 🏃</option>
+                                        <option value="Caminhada">Caminhada 🚶</option>
+                                        <option value="Bicicleta">Bicicleta 🚴</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cardio-duration">Tempo (minutos)</label>
+                                        <input type="number" id="cardio-duration" required placeholder="Ex: 45">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cardio-distance">Distância (km)</label>
+                                        <input type="number" step="0.01" id="cardio-distance" required placeholder="Ex: 5.20">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Salvar Cardio de Hoje</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-alimentacao" class="app-view">
+                    <div class="section-title">
+                        <h2>Alimentação do Dia</h2>
+                        <p>Monitore suas refeições para este dia específico do histórico.</p>
+                    </div>
+                    <div class="diet-layout">
+                        <div class="card card-premium">
+                            <h3>Refeições</h3>
+                            <div class="meals-container" id="meals-list-container">
+                                </div>
+                        </div>
+                        <div class="card card-premium macro-card">
+                            <h3>Metas de Macronutrientes</h3>
+                            <div class="macro-container">
+                                <div class="macro-bar-group">
+                                    <div class="macro-labels"><span>Carboidratos</span><strong>180g</strong></div>
+                                    <div class="progress-bar-wrapper mini-progress"><div class="progress-bar bg-blue" style="width: 70%"></div></div>
+                                </div>
+                                <div class="macro-bar-group">
+                                    <div class="macro-labels"><span>Proteínas</span><strong>160g</strong></div>
+                                    <div class="progress-bar-wrapper mini-progress"><div class="progress-bar bg-green" style="width: 85%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-agua" class="app-view">
+                    <div class="section-title">
+                        <h2>Hidratação</h2>
+                        <p>Regule o consumo de água do dia selecionado.</p>
+                    </div>
+                    <div class="water-center-layout">
+                        <div class="card card-premium water-card-main">
+                            <div class="progress-ring-box">
+                                <svg class="progress-ring" width="240" height="240">
+                                    <circle class="progress-ring-bg" stroke="#1F1F1F" stroke-width="12" fill="transparent" r="100" cx="120" cy="120"/>
+                                    <circle class="progress-ring-fill" id="water-progress-circle" stroke="#3B82F6" stroke-width="12" fill="transparent" r="100" cx="120" cy="120"/>
+                                </svg>
+                                <div class="progress-ring-content">
+                                    <span class="water-percentage" id="water-page-percent">0%</span>
+                                    <p class="water-sub" id="water-page-sub">0 / 3000 ml</p>
+                                </div>
+                            </div>
+                            <div class="water-actions-grid">
+                                <button class="btn btn-secondary" onclick="quickAddWater(200)">+200ml</button>
+                                <button class="btn btn-secondary" onclick="quickAddWater(350)">+350ml</button>
+                                <button class="btn btn-secondary" onclick="quickAddWater(500)">+500ml</button>
+                                <button class="btn btn-danger" onclick="resetWaterProgress()">Zerar Dia</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-sono" class="app-view">
+                    <div class="section-title">
+                        <h2>Monitoramento do Sono</h2>
+                        <p>O descanso de alta qualidade reconstrói as fibras musculares e regula os hormônios.</p>
+                    </div>
+                    
+                    <div class="workout-layout">
+                        <div class="card card-premium">
+                            <h3>Registrar Período de Sono</h3>
+                            <form id="sleep-form" class="premium-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sleep-bedtime">Hora de Dormir</label>
+                                        <input type="time" id="sleep-bedtime" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sleep-waketime">Hora de Acordar</label>
+                                        <input type="time" id="sleep-waketime" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sleep-quality">Qualidade de Sono</label>
+                                    <select id="sleep-quality" class="premium-select">
+                                        <option value="Excelente">Excelente 😴</option>
+                                        <option value="Bom">Bom 🙂</option>
+                                        <option value="Regular">Regular 😐</option>
+                                        <option value="Ruim">Ruim 😪</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Salvar Registro de Sono</button>
+                            </form>
+                        </div>
+                        
+                        <div class="card card-premium align-center-y">
+                            <h3>Estatísticas de Descanso</h3>
+                            <div class="radial-container-mini" style="flex-direction: column;">
+                                <span class="huge-text" id="sleep-duration-calc" style="font-size: 2.5rem; font-weight: 800; color: var(--color-blue);">--h</span>
+                                <p class="text-secondary" style="font-size: 0.85rem;">Horas totais de sono calculadas</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-evolucao" class="app-view">
+                    <div class="section-title">
+                        <h2>Sua Linha de Evolução</h2>
+                        <p>Veja seu peso progredir visualmente ao longo das semanas.</p>
+                    </div>
+                    <div class="evolution-grid">
+                        <div class="card card-premium">
+                            <h3>Variação de Peso (kg)</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="weightEvolutionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card card-premium">
+                            <h3>Atualizar Peso do Histórico</h3>
+                            <form id="evolution-form" class="premium-form">
+                                <div class="form-group">
+                                    <label for="evo-weight">Peso Registrado nesta data (kg)</label>
+                                    <input type="number" step="0.1" id="evo-weight" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Atualizar Peso</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-habitos" class="app-view">
+                    <div class="section-title">
+                        <h2>Consistência Diária</h2>
+                        <p>Os hábitos salvos correspondem à data ativa selecionada no cabeçalho.</p>
+                    </div>
+                    <div class="card card-premium">
+                        <h3>Checklist de Hábitos</h3>
+                        <div class="full-habits-container" id="habits-list-page">
+                            </div>
+                    </div>
+                </section>
+
+                <section id="view-conquistas" class="app-view">
+                    <div class="section-title">
+                        <h2>Conquistas Desbloqueadas</h2>
+                        <p>O sistema recalcula suas premiações conforme você salva novos dados.</p>
+                    </div>
+                    <div class="achievements-grid" id="achievements-container">
+                        </div>
+                </section>
+
+                <section id="view-configuracoes" class="app-view">
+                    <div class="section-title">
+                        <h2>Configurações Globais do Desafio</h2>
+                        <p>Ajuste sua identidade, configure a data de início real e gerencie seus dados.</p>
+                    </div>
+                    <div class="card card-premium max-width-md">
+                        <form id="settings-profile-form" class="premium-form">
+                            <div class="form-group">
+                                <label for="set-name">Nome do Atleta</label>
+                                <input type="text" id="set-name" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-start-date">Data de Início do Desafio</label>
+                                    <input type="date" id="set-start-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-water-goal">Meta Diária de Água (ml)</label>
+                                    <input type="number" id="set-water-goal" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="set-weight-start">Peso Inicial (kg)</label>
+                                    <input type="number" step="0.1" id="set-weight-start" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="set-weight-target">Meta Final de Peso (kg)</label>
+                                    <input type="number" step="0.1" id="set-weight-target" required>
+                                </div>
+                            </div>
+                            <div class="form-actions-flex" style="margin-top: 1rem;">
+                                <button type="submit" class="btn btn-primary">Salvar Parâmetros</button>
+                                <button type="button" class="btn btn-danger" onclick="hardResetApp()">Reiniciar Desafio do Zero (Hard Reset)</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
